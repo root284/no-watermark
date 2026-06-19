@@ -30,10 +30,12 @@ export async function POST(req: NextRequest) {
   if (file.size > MAX_BYTES) return err("File too large (max 20MB)", 413);
 
   const input = Buffer.from(await file.arrayBuffer());
+  const maskFile = form.get("mask");
+  const mask = maskFile instanceof File ? Buffer.from(await maskFile.arrayBuffer()) : undefined;
 
   try {
     const editor = createEditor();
-    const result = await editor.edit(input, file.type, memo);
+    const result = await editor.edit(input, file.type, memo, mask);
     return new Response(new Uint8Array(result.data), {
       headers: { "Content-Type": result.mimeType, "Cache-Control": "no-store" },
     });

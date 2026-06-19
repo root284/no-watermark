@@ -8,5 +8,5 @@ export interface EditedImage {
  * Implementations are swappable via the EDITOR_BACKEND env var.
  */
 export interface ImageEditor {
-  edit(image: Buffer, mimeType: string, memo: string): Promise<EditedImage>;
+  edit(image: Buffer, mimeType: string, memo: string, mask?: Buffer): Promise<EditedImage>;
 }
